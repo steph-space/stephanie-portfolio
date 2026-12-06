@@ -1,6 +1,7 @@
 ﻿import { useState } from 'react'
-import { heroSocials, profile } from '../data/site'
+import { profile, socials } from '../data/site'
 import { useSectionNav } from '../lib/router'
+import SocialIcon from './SocialIcon'
 
 function Portrait() {
   const [failed, setFailed] = useState(false)
@@ -59,15 +60,22 @@ export default function Hero() {
             </div>
           </div>
 
-          <ul className="hero__socials" aria-label="Social platforms">
-            {heroSocials.map((label) => (
-              <li key={label}>
-                <span className="hero__social-item">
+          <ul className="hero__socials" aria-label="Social profiles">
+            {socials.map((social) => (
+              <li key={social.label}>
+                <a
+                  className="hero__social-item"
+                  href={social.href}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  aria-label={`${social.label} (opens in new tab)`}
+                >
                   <span className="hero__social-mark" aria-hidden="true">
-                    {label[0]}
+                    <SocialIcon name={social.label} size={11} />
                   </span>
-                  <span>{label}</span>
-                </span>
+                  <span>{social.label}</span>
+                  <span className="hero__social-arrow" aria-hidden="true">↗</span>
+                </a>
               </li>
             ))}
           </ul>

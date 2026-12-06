@@ -1,4 +1,5 @@
-import { profile } from '../data/site'
+import { profile, socials } from '../data/site'
+import SocialIcon from './SocialIcon'
 
 export default function Footer() {
   const scrollTop = () => {
@@ -14,7 +15,21 @@ export default function Footer() {
             <span className="site-footer__mark">{profile.initials}</span>
             <span>{profile.fullName}</span>
           </a>
-          <p className="site-footer__note">{profile.role}</p>
+          <div className="site-footer__socials" aria-label="Social profiles">
+            {socials.map((social) => (
+              <a
+                key={social.label}
+                className="site-footer__social-link"
+                href={social.href}
+                target="_blank"
+                rel="noreferrer noopener"
+                aria-label={`${social.label} (opens in new tab)`}
+              >
+                <SocialIcon name={social.label} size={14} />
+                <span>{social.label}</span>
+              </a>
+            ))}
+          </div>
         </div>
         <div className="site-footer__bottom">
           <p>© {new Date().getFullYear()} {profile.fullName}. All rights reserved.</p>

@@ -26,12 +26,15 @@ export const nav = [
 ]
 
 export const socials = [
-  { label: 'Behance', href: '' },
-  { label: 'Dribbble', href: '' },
-  { label: 'LinkedIn', href: '' },
+  {
+    label: 'LinkedIn',
+    href: 'https://www.linkedin.com/in/kamsiyochukwu-stephanie-641b4630b/',
+  },
+  {
+    label: 'X',
+    href: 'https://x.com/Kamsiyochi51241',
+  },
 ]
-
-export const heroSocials = ['Instagram', 'Twitter', 'Facebook', 'LinkedIn']
 
 export const services = [
   {

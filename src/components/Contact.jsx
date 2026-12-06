@@ -1,6 +1,7 @@
 ﻿import { useState } from 'react'
-import { profile } from '../data/site'
+import { profile, socials } from '../data/site'
 import Reveal from './Reveal'
+import SocialIcon from './SocialIcon'
 
 export default function Contact() {
   const [copied, setCopied] = useState(false)
@@ -58,6 +59,21 @@ export default function Contact() {
             {profile.phones.map((phone) => (
               <a key={phone} className="contact__detail" href={`tel:${phone.replace(/\s+/g, '')}`}>
                 {phone}
+              </a>
+            ))}
+          </div>
+          <div className="contact__socials" aria-label="Social profiles">
+            {socials.map((social) => (
+              <a
+                key={social.label}
+                className="contact__social-link"
+                href={social.href}
+                target="_blank"
+                rel="noreferrer noopener"
+                aria-label={`${social.label} (opens in new tab)`}
+              >
+                <SocialIcon name={social.label} size={14} />
+                <span>{social.label}</span>
               </a>
             ))}
           </div>
